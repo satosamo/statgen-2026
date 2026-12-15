@@ -44,17 +44,21 @@ GitHub shows one check called **report**. It runs these steps in order on a fres
 | Build the report | Runs `quarto render report.qmd`. This executes the hidden `input-check` chunk on a one-protein example and compiles the PDF. |
 | Upload the PDF | Saves `report.pdf` as the **report** artifact. A missing file or failed upload fails the job. Download the artifact from the run summary under **Artifacts**. |
 
-### Count test cases
+### Why we included the seven count tests
 
-[The test script](tests/check-counts.R) calls [`check_counts()`](R/check-counts.R) on a two-protein, four-sample example. It must accept valid counts, including zero and complete detection for a single-peptide protein. It must raise an error for each of these seven changes, tested separately.
+We chose these checks to catch input errors before fitting the [count model](#1-context) through the [common interface](#32-a-common-interface). **The assignment does not require these tests.** The two-group check follows the [simulation design](#34-simulation-design). A binomial model can also accommodate more than two groups.
 
-- Reverse the named peptide totals so they no longer match the protein rows.
-- Set a protein's peptide total below an observed count.
-- Supply fewer group labels than sample columns.
-- Assign every sample to the same group.
-- Introduce fractional counts.
-- Introduce negative counts.
-- Replace a peptide total with `NA`.
+[The test script](tests/check-counts.R) first verifies that [`check_counts()`](R/check-counts.R) accepts a valid two-protein, four-sample example, including zero and complete detection for a single-peptide protein. It then changes one input at a time and expects each case below to raise an error.
+
+| What the test changes | Why we reject it |
+| --- | --- |
+| Reverse the named peptide totals | Each protein row must use its own peptide total. Mixing them up changes the denominator and can distort detection rates. |
+| Set a peptide total below an observed count | A sample cannot contain more detected peptides than the protein’s total. We need $y_{ij} \leq n_i$. |
+| Supply fewer group labels than sample columns | Every sample needs a group label so its counts map to the correct row of the design matrix. |
+| Assign every sample to the same group | With only one group, we cannot estimate the difference between groups A and B. |
+| Introduce fractional counts | Raw counts represent whole peptides. The fitter adds any fractional pseudo-count later. |
+| Introduce negative counts | Zero is the smallest possible number of detected peptides, so $y_{ij} \geq 0$. |
+| Replace a peptide total with `NA` | Without $n_i$, the fitter cannot calculate the number of undetected peptides, $n_i - y_{ij}$. |
 
 ### What a passing run means
 

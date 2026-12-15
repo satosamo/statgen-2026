@@ -1,3 +1,4 @@
+**ai generated 15-dec-27**
 # Differential detection in proteomics
 
 UGent Statistical Genomics · 2026–27

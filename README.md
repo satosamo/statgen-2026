@@ -27,4 +27,36 @@ The check uses base R. Skip TinyTeX if you already have a working LaTeX installa
 - Keep raw inputs in `data/`. See [msqrob2data](https://github.com/statOmics/msqrob2data) for the spike-in and mock datasets. Record the source revision and preprocessing steps when adding imports.
 - Use short branches and pull requests. This repository is public. Keep course handouts, private notes, credentials and personal information out of commits.
 
-GitHub Actions runs the count checks and uploads the rendered PDF as a workflow artifact. The starter build installs only knitr and rmarkdown. Extend the workflow when the report starts using analysis packages.
+## GitHub checks
+
+[Check and render report](.github/workflows/report.yml) runs on every push, including README edits, and when a pull request opens, reopens or receives new commits. You can also start it from [Actions → Check and render report → Run workflow](https://github.com/satosamo/statgen-2026/actions/workflows/report.yml).
+
+GitHub shows one check called **report**. It runs these steps in order on a fresh Ubuntu runner. If a step fails, open the run and expand the first failed step in **report** to see the error.
+
+| Step | What GitHub does |
+| --- | --- |
+| Prepare the runner | Checks out the repository and sets up R. |
+| Test counts | Runs `Rscript tests/check-counts.R` using base R. The examples below must all behave as expected. |
+| Prepare the PDF tools | Sets up Quarto and TinyTeX and installs the R packages `knitr` and `rmarkdown` with their dependencies. |
+| Build the report | Runs `quarto render report.qmd`. This executes the hidden `input-check` chunk on a one-protein example and compiles the PDF. |
+| Upload the PDF | Saves `report.pdf` as the **report** artifact. A missing file or failed upload fails the job. Download the artifact from the run summary under **Artifacts**. |
+
+### Count test cases
+
+[The test script](tests/check-counts.R) calls [`check_counts()`](R/check-counts.R) on a two-protein, four-sample example. It must accept valid counts, including zero and complete detection for a single-peptide protein. It must raise an error for each of these seven changes, tested separately.
+
+- Reverse the named peptide totals so they no longer match the protein rows.
+- Set a protein's peptide total below an observed count.
+- Supply fewer group labels than sample columns.
+- Assign every sample to the same group.
+- Introduce fractional counts.
+- Introduce negative counts.
+- Replace a peptide total with `NA`.
+
+### What a passing run means
+
+The examples passed and the draft PDF built and uploaded. The workflow does not run `scripts/setup.R`, discover other test files, validate real datasets, assess statistical results or enforce the two-page Conclusion limit. Add new test commands and analysis dependencies to the workflow as the project grows. The check is currently optional for merging into `main`.
+
+### Repository security
+
+GitHub also scans for supported secret patterns and can block pushes containing matching credentials. These protections run separately from **report**. Keep credentials out of commits even if a push passes. Dependabot alerts and automated security updates are currently disabled.

@@ -1,0 +1,40 @@
+---
+title: "Separation and dispersion in count-based differential detection"
+subtitle: "Statistical Genomics | Working draft"
+format: pdf
+---
+
+## Study design
+
+Describe the contrast and the unit of replication. Explain how peptide-level detections become protein counts.
+
+```{r}
+#| label: input-check
+#| include: false
+source("R/check-counts.R")
+check_counts(matrix(c(0, 1, 2, 2), nrow = 1), 2, c(0, 0, 1, 1))
+```
+
+## Simulation and evaluation
+
+Justify the scenarios for peptide heterogeneity, sample effects, group size and signal strength. Include single-peptide proteins. Report null calibration at 1% and 5%, power, BH false discovery rates, estimation error, failed fits and runtime.
+
+## RQ1. Separation
+
+Compare pseudo-counts, Bayesian logistic regression and Firth correction. Examine effect estimates and uncertainty under different contrast codings.
+
+## RQ2. Dispersion
+
+Compare Pearson and deviance estimates. Show how the lower bound and inclusion of separated fits affect moderation and calibration.
+
+## RQ3. Method transfer
+
+Explain the original method, map its assumptions to peptide detection and check them. Compare methods on a common set of proteins when filtering.
+
+## Real data
+
+Evaluate the spike-in and CPTAC contrasts. Include repeated within-condition mock splits. Discuss how abundance changes relate to detection changes.
+
+## Conclusion
+
+Summarise the evidence, recommend a method and state when it may fail. Limit this section to two pages.

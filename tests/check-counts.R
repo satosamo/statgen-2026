@@ -1,0 +1,16 @@
+source("R/check-counts.R")
+y <- rbind(single = c(0, 0, 1, 1), mixed = c(1, 3, 0, 2))
+n <- c(single = 1, mixed = 3)
+x <- rep(c("A", "B"), each = 2)
+stopifnot(check_counts(y, n, x))
+reject <- function(...) {
+  stopifnot(inherits(try(check_counts(...), silent = TRUE), "try-error"))
+}
+reject(y, rev(n), x)
+reject(y, c(1, 2), x)
+reject(y, n, x[-1])
+reject(y, n, rep("A", 4))
+reject(y / 2, n, x)
+reject(-y, n, x)
+reject(y, c(1, NA_real_), x)
+message("Count checks passed")

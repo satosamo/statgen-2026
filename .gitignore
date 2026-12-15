@@ -1,0 +1,17 @@
+data/
+results/
+.Rproj.user/
+.Rhistory
+.RData
+.Renviron
+.env*
+*.rds
+*.RData
+.quarto/
+_freeze/
+report_files/
+report_cache/
+report.pdf
+report.html
+.DS_Store
+Thumbs.db

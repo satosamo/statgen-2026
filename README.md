@@ -7,7 +7,7 @@ How do we compare peptide detection between groups when some proteins are always
 
 **Status** · Starter report. The example checks the input format only. No analysis results yet.
 
-[Project assignment](#project-assignment) · [Research questions](#2-research-questions) · [Deliverables](#6-deliverables-and-assessment) · [GitHub checks](#github-checks)
+[Group 2 roadmap](ROADMAP.md) · [Project assignment](#project-assignment) · [Research questions](#2-research-questions) · [Deliverables](#6-deliverables-and-assessment) · [GitHub checks](#github-checks)
 
 ## Start here
 

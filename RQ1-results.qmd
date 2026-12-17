@@ -1,0 +1,32 @@
+---
+title: "RQ1 - Separation"
+format: html
+editor: visual
+bibliography: references.bib
+---
+
+## RQ1: Separation
+
+### Discussion: Cauchy Prior and Firth's penalty
+
+Infinite Maximum Likelihood Estimates (MLEs) may result from perfect or quasi-perfect separation of linear combinations. The definition of (quasi)-complete separation by [@albert1984] is as follows:
+
+Complete separation occurs if observations are perfectly split into two classes.
+
+$$
+\begin{cases}
+\mathbf{x}_i^\top \boldsymbol{\alpha} > 0 & \text{if } i \in A_1 \\
+\mathbf{x}_i^\top \boldsymbol{\alpha} <  0 & \text{if } i \in A_0
+\end{cases}
+$$
+
+Where i = index of observation, $x_i$ = predictor of observation i, $\alpha$ = coefficient vectoralphaalpha
+
+Quasi-complete separation is present when classes cannot be strictly separated and at least one observation lies on the hyperplane separating the classes. For example, two samples with identical covariates but different outcomes prevent complete separation.
+
+$$
+\begin{cases}
+\mathbf{x}_i^\top \boldsymbol{\alpha} \geq 0 & \text{if } i \in A_1 \\
+\mathbf{x}_i^\top \boldsymbol{\alpha} \leq 0 & \text{if } i \in A_0
+\end{cases}
+$$

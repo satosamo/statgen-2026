@@ -23,7 +23,6 @@ data(pe)
 pe <- aggregateFeatures(pe, i="peptide", fcol="Proteins", name="protein")
 ## aggcounts: detected peptides per protein and sample
 y <- as.matrix(aggcounts(pe[["protein"]]))
-## 
 n <- rowData(pe[["protein"]])$.n
 names(n) <- rownames(y)
 
@@ -32,24 +31,24 @@ X <- model.matrix(~ condition, data=as.data.frame(colData(pe)))
 ## binominal GLM for each protein
 fits <- lapply(seq_len(nrow(y)), function(i) fit_baseline(y[i,], n[i], X))
 
-head(fits)
+#head(fits)
 
 L <- c(0, 1, rep(0, ncol(X) - 2))
 ## moderate dispersions over all proteins + wald
 #  calculate logs-odd-ratio. 0 > detected more often
 res <- test_contrast(fits, L)
-head(res)
+#head(res)
 # -> new methods change just the fitter, so that moderation and test remain the same
 # -> fair comparison
 
 res$padj <- p.adjust(res$p, method="BH")
 
 # get 10 lowest p vals
-head(res[order(res$p), ], 10)
-sum(res$padj < 0.05, na.rm=T)
-hist(res$p, breaks = 20)
+#head(res[order(res$p), ], 10)
+#sum(res$padj < 0.05, na.rm=T)
+#hist(res$p, breaks = 20)
 
-plot(res$est, -log10(res$p), xlab = "log OR", ylab = "-log10 p")
+#plot(res$est, -log10(res$p), xlab = "log OR", ylab = "-log10 p")
 
 #####################
 ## msqrob2 comparison
@@ -143,10 +142,3 @@ rbind(reference     = check(0, 0),
 # -> quasi-binominal models, eg. satuRn
 
 ## note what is count, nominator, noise, etc
-
-##################
-## RQ1: SEPERATION
-##################
-
-## Cauchy prior and Firth penalty?
-

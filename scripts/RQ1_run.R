@@ -67,7 +67,7 @@ run_cell <- function(k) {
                 ## no p-value
                 failed = mean(is.na(pp)))
                 ## p value if failed is false
-                p_value = if(!failed) pp else NULL
+                p_value = pp
   }))
   saveRDS(res, sprintf("../results/RQ1/cell%02d.rds", k))
 }

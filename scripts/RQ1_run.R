@@ -56,16 +56,18 @@ run_cell <- function(k) {
     rej <- function(i, a) mean(!is.na(pp[i]) & pp[i] < a)
     hits <- which(q < 0.05)
     data.frame(g, method = mth,
-               ## count null-proteins with alpha
-               t1_05 = rej(type == "null", .05), t1_01 = rej(type == "null", .01),
-               ## observed real effects
-               pow_mod = rej(type == "moderate", .05), pow_onoff = rej(type == "onoff", .05),
-               ## FDR after BH
-               fdr = if (length(hits)) mean(type[hits] == "null") else 0,
-               ## observed On/Off proteins
-               tpr_onoff_bh = mean(seq_len(NP)[on] %in% hits),
-               ## no p-value
-               failed = mean(is.na(pp)))
+                ## count null-proteins with alpha
+                t1_05 = rej(type == "null", .05), t1_01 = rej(type == "null", .01),
+                ## observed real effects
+                pow_mod = rej(type == "moderate", .05), pow_onoff = rej(type == "onoff", .05),
+                ## FDR after BH
+                fdr = if (length(hits)) mean(type[hits] == "null") else 0,
+                ## observed On/Off proteins
+                tpr_onoff_bh = mean(seq_len(NP)[on] %in% hits),
+                ## no p-value
+                failed = mean(is.na(pp)))
+                ## p value if failed is false
+                p_value = if(!failed) pp else NULL
   }))
   saveRDS(res, sprintf("../results/RQ1/cell%02d.rds", k))
 }
@@ -84,18 +86,18 @@ if (length(done) == nrow(grid)) {
   all <- do.call(rbind, lapply(done, readRDS))
   write.csv(all, "../results/rq1_grid.csv", row.names = FALSE)
   ## summarise results
-  s <- aggregate(cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed) ~ method, all, mean)
+  s <- aggregate(cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed, p_value) ~ method, all, mean)
   ## by proteins
   s_samples <- aggregate(
-    cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed) ~ method + m,
+    cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed, p_value) ~ method + m,
     all, mean)
   ## by peptides
   s_peptides <- aggregate(
-    cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed) ~ method + npep,
+    cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed, p_value) ~ method + npep,
     all, mean)
   ## by all combinations
   s_all <- aggregate(
-    cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed) ~
+    cbind(t1_05, t1_01, pow_mod, pow_onoff, fdr, tpr_onoff_bh, failed, p_value) ~
       method + m + npep + sdPep + sdSample,
     all, mean)
   write.csv(s, "../results/rq1_summary.csv", row.names = FALSE)
